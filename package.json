@@ -1,6 +1,6 @@
 {
   "name": "@soybeanjs/cli",
-  "version": "1.8.4",
+  "version": "1.8.5",
   "description": "SoybeanJS's command line tools",
   "homepage": "https://github.com/soybeanjs/cli",
   "bugs": {

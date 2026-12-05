@@ -1,6 +1,28 @@
 # Changelog
 
 
+## [v1.8.5](https://github.com/soybeanjs/cli/compare/v1.8.4...v1.8.5) (2026-12-05)
+
+### &nbsp;&nbsp;&nbsp;🚀 Features
+
+- **release**: support non-interactive version input &nbsp;-&nbsp; by @soybean-bot [<samp>(a18b5)</samp>](https://github.com/soybeanjs/cli/commit/a18b566)
+
+### &nbsp;&nbsp;&nbsp;📖 Documentation
+
+- **readme**: update logo image url &nbsp;-&nbsp; by @soybeanjs [<samp>(47133)</samp>](https://github.com/soybeanjs/cli/commit/47133b7)
+
+### &nbsp;&nbsp;&nbsp;🏡 Chore
+
+- **deps**:
+  - update deps &nbsp;-&nbsp; by @soybeanjs [<samp>(1b569)</samp>](https://github.com/soybeanjs/cli/commit/1b5696f)
+  - update deps &nbsp;-&nbsp; by @soybean-bot [<samp>(f5fad)</samp>](https://github.com/soybeanjs/cli/commit/f5fad5d)
+- **gitattributes**:
+  - set text=auto eol=lf &nbsp;-&nbsp; by @soybeanjs [<samp>(577ef)</samp>](https://github.com/soybeanjs/cli/commit/577ef6f)
+
+### &nbsp;&nbsp;&nbsp;❤️ Contributors
+
+[![soybean-bot](https://github.com/soybean-bot.png?size=48)](https://github.com/soybean-bot)&nbsp;&nbsp;[![soybeanjs](https://github.com/soybeanjs.png?size=48)](https://github.com/soybeanjs)&nbsp;&nbsp;
+
 ## [v1.8.4](https://github.com/soybeanjs/cli/compare/v1.8.3...v1.8.4) (2026-10-02)
 
 ### &nbsp;&nbsp;&nbsp;📖 Documentation
