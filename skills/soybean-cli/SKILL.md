@@ -25,7 +25,7 @@ Before running anything, check whether the project actually uses the CLI:
 | Upgrade dependencies to latest                            | `pnpm soy ncu`                                 |
 | Generate CHANGELOG.md from git tags                       | `pnpm soy changelog`                           |
 | Changelog across all tags                                 | `pnpm soy changelog -t`                        |
-| One-step release (bump → changelog → commit → tag → push) | `pnpm soy release`                             |
+| One-step release (bump → changelog → commit → tag → push) | `pnpm soy release` / `pnpm soy release --release 1.2.3` |
 | Delete dist / node_modules / lockfiles                    | `pnpm soy cleanup`                             |
 | Set default language persistently                         | `pnpm soy config set --set-lang zh-cn`         |
 | Show config / config file path                            | `pnpm soy config get` / `pnpm soy config path` |
@@ -46,12 +46,14 @@ Breaking changes: insert `!` before the colon, e.g. `fix(utils)!: change API sig
 
 `pnpm soy release` runs the whole flow in one shot:
 
-1. Interactive version bump (updates every `package.json` in the workspace via bumpp).
+1. Version bump (updates every `package.json` in the workspace via bumpp). It prompts by default; pass `--release <version|type>` to skip the prompt and confirmation for AI agents or CI.
 2. Runs a post-bump command — default `pnpm soy changelog`; override with `-e, --execute <command>` if the project needs a build/test between bump and commit.
 3. Commits as `chore(projects): release v<version>` and creates the git tag.
 4. Pushes the commit and tag.
 
 ⚠️ Push is effectively always on in current versions: the `-p/--push` flag exists, but the release action defaults `push` to true even when the flag is omitted. Warn the user before running `soy release` on a branch that shouldn't be pushed, and confirm the working tree is clean first.
+
+For AI agents or CI, ask the user which version to release, then use `--release` with the exact version (for example `1.2.3`) or a bumpp release type (`patch`, `minor`, `major`). This skips both prompts; the rest of the flow is unchanged.
 
 The usual prerequisite is that everything intended for the release is already committed, so the changelog (generated from conventional commits since the last tag) is complete.
 

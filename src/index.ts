@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import type { VersionBumpRelease } from 'bumpp';
 import { cac } from 'cac';
 import { version } from '../package.json';
 import { loadCliOptions } from './config';
@@ -21,6 +22,7 @@ type CommandAction<A extends object> = (args?: A) => Promise<void> | void;
 interface CommandArg {
   execute?: string;
   push?: boolean;
+  release?: VersionBumpRelease;
   total?: boolean;
   cleanupDir?: string;
   lang?: Lang;
@@ -36,6 +38,10 @@ async function setupCli() {
     .option(
       '-e, --execute [command]',
       "Execute additional command after bumping and before git commit. Defaults to 'pnpm soy changelog'"
+    )
+    .option(
+      '--release <release>',
+      'Release version or type (e.g. 1.2.3, patch). Skips interactive prompts'
     )
     .option('-p, --push', 'Indicates whether to push the git commit and tag')
     .option('-t, --total', 'Generate changelog by total tags')
@@ -102,7 +108,7 @@ async function setupCli() {
     release: {
       desc: 'release: update version, generate changelog, commit code',
       action: async args => {
-        await release(args?.execute, args?.push);
+        await release(args?.execute, args?.push, args?.release);
       }
     }
   };

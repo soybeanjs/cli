@@ -63,7 +63,14 @@ pnpm soy changelog --total
 pnpm soy release
 ```
 
-发布流程会交互式更新版本号、执行 `pnpm soy changelog`、创建 `chore(projects): release v<version>` 提交和 Git tag，并推送到远端。执行前确保工作区干净且待发布的改动均已提交。
+AI agent 或非交互环境可传入版本号或 release type，跳过版本输入和确认提示：
+
+```bash
+pnpm soy release --release 1.2.3
+pnpm soy release --release patch
+```
+
+发布流程会更新版本号、执行 `pnpm soy changelog`、创建 `chore(projects): release v<version>` 提交和 Git tag，并推送到远端。执行前确保工作区干净且待发布的改动均已提交。
 
 > [!WARNING]
 > 当前 `release` 命令默认推送提交和 tag。请在执行前确认分支、远端和发布内容均正确。
@@ -91,7 +98,7 @@ pnpm soy cleanup --cleanupDir "**/dist,**/coverage"
 | `git-commit`              | 交互式创建符合 Conventional Commits 的 Git 提交。                |
 | `git-commit-verify`       | 校验 `.git/COMMIT_EDITMSG`，适合配置在 `commit-msg` hook 中。    |
 | `changelog`               | 从 Git tag 和提交历史生成 `CHANGELOG.md`。                       |
-| `release`                 | 交互式更新版本、生成 Changelog、创建提交和 tag，并推送到远端。   |
+| `release`                 | 更新版本、生成 Changelog、创建提交和 tag，并推送到远端；支持 `--release` 跳过交互。 |
 | `config <set\|get\|path>` | 设置、查看或定位全局配置。                                       |
 | `update-pkg`              | 已废弃，请使用 `ncu`。                                           |
 
@@ -100,6 +107,7 @@ pnpm soy cleanup --cleanupDir "**/dist,**/coverage"
 | 选项                      | 适用命令                          | 说明                                                                |
 | ------------------------- | --------------------------------- | ------------------------------------------------------------------- |
 | `-e, --execute [command]` | `release`                         | 指定版本更新后、创建提交前执行的命令；默认是 `pnpm soy changelog`。 |
+| `--release <release>`     | `release`                         | 指定版本号或 release type，跳过版本输入和确认提示。                 |
 | `-t, --total`             | `changelog`                       | 使用全部 Git tag 生成 Changelog。                                   |
 | `-c, --cleanupDir <dir>`  | `cleanup`                         | 覆盖本次执行的清理 glob；多个值用逗号分隔。                         |
 | `-l, --lang <lang>`       | `git-commit`、`git-commit-verify` | 将本次 CLI 输出设为 `zh-cn` 或 `en-us`。                            |

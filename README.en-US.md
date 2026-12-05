@@ -63,7 +63,14 @@ pnpm soy changelog --total
 pnpm soy release
 ```
 
-The release flow interactively bumps the version, runs `pnpm soy changelog`, creates a `chore(projects): release v<version>` commit and Git tag, then pushes them to the remote. Ensure the working tree is clean and all release changes have already been committed.
+For AI agents and non-interactive runs, pass a version or release type to skip the version prompt and confirmation:
+
+```bash
+pnpm soy release --release 1.2.3
+pnpm soy release --release patch
+```
+
+The release flow bumps the version, runs `pnpm soy changelog`, creates a `chore(projects): release v<version>` commit and Git tag, then pushes them to the remote. Ensure the working tree is clean and all release changes have already been committed.
 
 > [!WARNING]
 > The current `release` command pushes the commit and tag by default. Confirm the branch, remote, and release contents before running it.
@@ -91,7 +98,7 @@ pnpm soy cleanup --cleanupDir "**/dist,**/coverage"
 | `git-commit`              | Interactively creates a Conventional Commit.                                                       |
 | `git-commit-verify`       | Validates `.git/COMMIT_EDITMSG`; suitable for a `commit-msg` hook.                                 |
 | `changelog`               | Generates `CHANGELOG.md` from Git tags and commit history.                                         |
-| `release`                 | Interactively bumps the version, generates the changelog, creates a commit and tag, then pushes.   |
+| `release`                 | Bumps the version, generates the changelog, creates a commit and tag, then pushes; supports `--release` to skip prompts. |
 | `config <set\|get\|path>` | Sets, reads, or locates global configuration.                                                      |
 | `update-pkg`              | Deprecated. Use `ncu` instead.                                                                     |
 
@@ -100,6 +107,7 @@ pnpm soy cleanup --cleanupDir "**/dist,**/coverage"
 | Option                    | Applies to                        | Description                                                                                            |
 | ------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `-e, --execute [command]` | `release`                         | Runs a command after the version bump and before the release commit. Defaults to `pnpm soy changelog`. |
+| `--release <release>`     | `release`                         | Sets the version or release type and skips the version and confirmation prompts.                       |
 | `-t, --total`             | `changelog`                       | Generates the changelog from all Git tags.                                                             |
 | `-c, --cleanupDir <dir>`  | `cleanup`                         | Overrides cleanup globs for this run. Separate multiple values with commas.                            |
 | `-l, --lang <lang>`       | `git-commit`, `git-commit-verify` | Sets output language for this invocation to `zh-cn` or `en-us`.                                        |
